@@ -45,3 +45,7 @@ open Crypto.Complexity
 /-- info: 'Shor.bounded_error_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Shor.bounded_error_cost
+
+/-- info: 'Crypto.Complexity.TM2.Uniform.exists_wordSampler' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms TM2.Uniform.exists_wordSampler

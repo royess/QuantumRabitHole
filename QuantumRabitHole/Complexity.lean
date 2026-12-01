@@ -2,3 +2,4 @@ module
 
 public import QuantumRabitHole
 public import CryptoConsistency.Theorems.Classes
+public import CryptoConsistency.CircuitToMachine.WordSampler
