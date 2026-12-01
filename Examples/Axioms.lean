@@ -79,3 +79,19 @@ open Crypto.Complexity
  Quot.sound] -/
 #guard_msgs in
 #print axioms Crypto.Complexity.Factoring.TranslationFactoring.readout_gates
+
+/-- info: 'Crypto.Complexity.Factoring.WordDivision.den_divide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordDivision.den_divide
+
+/-- info: 'Crypto.Complexity.Factoring.WordDivision.poly_divide' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordDivision.poly_divide
+
+/-- info: 'Crypto.Complexity.Factoring.WordGCD.den_gcd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordGCD.den_gcd
+
+/-- info: 'Crypto.Complexity.Factoring.WordGCD.poly_gcd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordGCD.poly_gcd
