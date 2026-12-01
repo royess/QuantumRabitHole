@@ -165,3 +165,7 @@ open Crypto.Complexity
 /-- info: 'Shor.native_phase_sampling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Shor.native_phase_sampling
+
+/-- info: 'Shor.native_factoring' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.native_factoring

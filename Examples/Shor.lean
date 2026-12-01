@@ -2,6 +2,8 @@ import QuantumRabitHole.Complexity
 
 /-! # Shor factoring, Fourier sampling, and logical gate bounds
 
+The theorem `Shor.native_factoring` verifies the complete oracle-free RAM program.
+The separate SQIR gate-count comparison below uses explicit circuit-model hypotheses.
 The per-trial polynomial is the right hand side of SQIR's `ugcount_shor_circuit`.
 The failure premise of `bounded_error_cost` is the independent-trial bound proved
 for odd composites with at least two distinct prime factors in SQIR's Main.v.
@@ -186,3 +188,13 @@ alias Shor.native_readout := Crypto.Complexity.Factoring.WordReadout.success
 /-- A uniformly constructible native sampler prepares a modular-power fiber
 and reads its exponent from the same bank of qubits. -/
 alias Shor.native_phase_sampling := Crypto.Complexity.Factoring.WordPhase.exists_phase
+
+/-- One polynomial clock bounds all branches of the same native program.
+On every composite input its halted outputs contain a proper divisor with
+probability at least two thirds. -/
+alias Shor.native_factoring := Crypto.Complexity.Factoring.ShorProgram.native_factoring
+
+open Crypto Crypto.Complexity Crypto.Complexity.Factoring.ShorProgram in
+example : ∃ c : ℕ, (∀ n, program.Uses .empty [n] { time := poly c n }) ∧
+    ∀ N, 1 < N → ¬ N.Prime → 2/3 ≤ success program N (poly c N.log2) :=
+  Shor.native_factoring

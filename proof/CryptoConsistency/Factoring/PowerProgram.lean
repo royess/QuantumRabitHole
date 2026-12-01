@@ -26,7 +26,7 @@ variable {Ω Ξ : Type} {Θ : QSig Ω Ξ} {n : ℕ}
   for b in x, t in norm do t := b &&& 1
   packBits (le_words_mul n) norm out
 
-private theorem den_packLow (v : Fin n → Word) (out : Fin (words n) → Word) :
+public theorem den_packLow (v : Fin n → Word) (out : Fin (words n) → Word) :
     ⟦packLow (Θ := Θ)⟧ { x := v } { out } =
       .done { out := wordsOfBits (words n) (BitVec.ofNat n (natOfBits v)) } := by
   run_proc [packLow]
