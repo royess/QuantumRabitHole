@@ -10,6 +10,7 @@ public import ConsistencyDefs.Classes
 public import Crypto.Spec.Solves
 import CryptoConsistency.BoundedError.BQP
 import CryptoConsistency.CircuitToMachine.Program
+import CryptoConsistency.Languages.Deciding
 
 /-! # A clock: what is won in polynomial time is solved in polynomial time
 

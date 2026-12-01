@@ -1,0 +1,40 @@
+name: Lean
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@50fcf42d2e460296f1a34b402e990d1b24f8b596
+        with:
+          auto-config: false
+          build: false
+          use-mathlib-cache: false
+          use-github-cache: false
+      - name: Fetch the Mathlib artifacts used by the library
+        run: |
+          git grep -hE '^((public|meta|all|private) )*import (Mathlib|Batteries)\.' -- '*.lean' |
+            awk '{print $NF}' | sort -u | xargs lake exe cache get
+      - name: Build the default target and check its module boundary
+        run: |
+          lake build
+          cd .lake/build/lib/lean
+          diff -u <(printf '%s\n' CryptoDefs/{Blocks,Foundations,Probability,Resources}.olean QuantumRabitHole.olean) \
+            <(find . -name '*.olean' -printf '%P\n' | LC_ALL=C sort)
+      - name: Build the downstream program
+        working-directory: Examples
+        run: |
+          mkdir -p .lake
+          ln -s ../../.lake/packages .lake/packages
+          lake build LowBit
+      - name: Build the optional equivalence proofs
+        run: lake build QuantumRabitHoleComplexity
+      - name: Check the downstream class equalities and their axioms
+        working-directory: Examples
+        run: |
+          lake build Classes
+          lake env lean Axioms.lean
