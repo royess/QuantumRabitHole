@@ -33,9 +33,9 @@ public theorem power_eq (a k N : ℕ) : power a k N = a^k % N := by
 termination_by k
 decreasing_by all_goals omega
 
-public def divisor (N d : ℕ) : Prop := 1 < d ∧ d < N ∧ d ∣ N
+@[expose] public def divisor (N d : ℕ) : Prop := 1 < d ∧ d < N ∧ d ∣ N
 
-instance (N d : ℕ) : Decidable (divisor N d) := inferInstanceAs (Decidable (_ ∧ _ ∧ _))
+public instance (N d : ℕ) : Decidable (divisor N d) := inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 /-- Test all candidate half-period powers and return the first proper factor. -/
 public def recover (N a c Q : ℕ) : Option ℕ :=

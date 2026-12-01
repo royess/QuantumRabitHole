@@ -1,6 +1,6 @@
-import QuantumRabitHole
+import QuantumRabitHole.Complexity
 
-/-! # Shor factoring in the SQIR logical gate model
+/-! # Shor factoring, Fourier sampling, and logical gate bounds
 
 The per-trial polynomial is the right hand side of SQIR's `ugcount_shor_circuit`.
 The failure premise of `bounded_error_cost` is the independent-trial bound proved
@@ -107,5 +107,48 @@ theorem bounded_error_cost {N K gates : ℕ} (pos : 0 < N) (hk : 0 < K)
   · calc
       _ ≤ 2 * D * (4448 * bitLen N ^ 3) := Nat.mul_le_mul_left _ (cost.trans (trial_cubic pos))
       _ = _ := by dsimp [D]; ring
+
+open Crypto.Complexity.Factoring
+
+/-- With an ideal Fourier transform, this is the total probability of observing
+a bin from which the executable postprocessor returns a verified divisor.
+The sum ranges over all successful bins and all modular power register values. -/
+theorem ideal_factor_probability {N a Q k : ℕ} (hN : 1 < N) (cop : a.Coprime N)
+    (evenOrder : ModularSpectrum.order N a cop = 2*k) (minus : a^k % N + 1 ≠ N)
+    (wide : (2*k)^2 < Q) :
+    (2/Real.pi)^2 / ((2*k).log2+1 : ℕ) ≤
+      ∑ c ∈ (Finset.range Q).filter (fun c => (ClassicalTrial.recover N a c Q).isSome),
+        ModularSpectrum.marginal Q c N a :=
+  ModularSpectrum.factor_probability hN cop evenOrder minus wide
+
+/-- For every composite input, at most 32 b² independent ideal Fourier
+trials suffice, where b is the input bit length. Each trial includes verified
+preprocessing and a uniformly sampled base, and every returned divisor is checked. -/
+theorem ideal_bounded_error {N : ℕ} (hN : 1 < N) (composite : ¬ N.Prime) :
+    (1 - IdealFactoring.trial N)^(32*(N.log2+1)^2) ≤ 1/3 := by
+  let b := N.log2+1
+  let D := 16*b^2
+  have bp : 0 < (b:ℝ) := by dsimp [b]; positivity
+  have dp : 0 < (D:ℝ) := by dsimp [D]; positivity
+  have trial := IdealFactoring.trial_lower hN composite
+  have angle : (1:ℝ)/2 ≤ 2/Real.pi := by
+    rw [le_div_iff₀ Real.pi_pos]
+    linarith [Real.pi_le_four]
+  have sq := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1/2) angle 2
+  have lower : 1/(D:ℝ) ≤ IdealFactoring.trial N := by
+    apply le_trans _ trial
+    change 1/((16*b^2:ℕ):ℝ) ≤ (2/Real.pi)^2/(4*((b:ℝ)^2))
+    push_cast
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith only [mul_le_mul_of_nonneg_right sq (sq_nonneg (b:ℝ))]
+  have hh := geometric (1/(D:ℝ)) (by
+    apply (div_le_one dp).mpr
+    exact_mod_cast Nat.succ_le_of_lt (by dsimp [D,b]; positivity : 0 < D)) (2*D)
+  have coeff : 1 + ((2*D : ℕ):ℝ)*(1/(D:ℝ)) = 3 := by push_cast; field_simp; ring
+  rw [coeff] at hh
+  have powle := pow_le_pow_left₀ (sub_nonneg.mpr (IdealFactoring.trial_le_one (by omega : 0 < N)))
+    (sub_le_sub_left lower 1) (2*D)
+  rw [show 32*(N.log2+1)^2 = 2*D by dsimp [D,b]; ring]
+  linarith
 
 end Shor

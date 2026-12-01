@@ -49,3 +49,19 @@ open Crypto.Complexity
 /-- info: 'Crypto.Complexity.TM2.Uniform.exists_wordSampler' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms TM2.Uniform.exists_wordSampler
+
+/-- info: 'Shor.ideal_factor_probability' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.ideal_factor_probability
+
+/-- info: 'Crypto.Complexity.Factoring.ArithmeticCircuit.modExp_basis' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Factoring.ArithmeticCircuit.modExp_basis
+
+/-- info: 'Shor.ideal_bounded_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.ideal_bounded_error
+
+/-- info: 'Crypto.Complexity.Factoring.FourierMatrix.born_marginal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Factoring.FourierMatrix.born_marginal
