@@ -17,7 +17,7 @@ public inductive Axis where
   deriving DecidableEq, Repr
 
 /-- Which test to inspect and whether to reverse its sign. -/
-public def probe (d u : ℕ) : Axis × Bool :=
+@[expose] public def probe (d u : ℕ) : Axis × Bool :=
   if 4*u ≤ d then (.real, false) else
   if 3*d ≤ 4*u then (.real, true) else (.imag, false)
 

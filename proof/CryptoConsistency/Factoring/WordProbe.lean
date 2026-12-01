@@ -17,7 +17,7 @@ public abbrev Bank (n : ℕ) := [Shape.bits (n+1),Shape.bits n]
 
 @[expose] public def state (b : Bool) (x : ZMod (2^n)) : Basis (Bank n) := (cleanCarry b,digits x,())
 
-public noncomputable def embed (v : Bool → ZMod (2^n) → ℂ) : Basis (Bank n) → ℂ :=
+@[expose] public noncomputable def embed (v : Bool → ZMod (2^n) → ℂ) : Basis (Bank n) → ℂ :=
   ∑ x, ∑ b, v b x • Pi.single (state b x) 1
 
 private theorem bits (x : ZMod (2^n)) : toBV (digits x) = BitVec.ofNat n x.val := by

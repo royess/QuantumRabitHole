@@ -153,3 +153,11 @@ open Crypto.Complexity
 /-- info: 'Crypto.Complexity.Factoring.WordProbe.poly_shot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Crypto.Complexity.Factoring.WordProbe.poly_shot
+
+/-- info: 'Shor.native_readout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.native_readout
+
+/-- info: 'Crypto.Complexity.Factoring.WordReadout.poly_readout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordReadout.poly_readout

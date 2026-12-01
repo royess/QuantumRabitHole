@@ -10,4 +10,4 @@ public import CryptoConsistency.Factoring.WordModular
 public import CryptoConsistency.Factoring.OrderPreparation
 public import CryptoConsistency.Factoring.WordRecovery
 public import CryptoConsistency.Factoring.WordPreprocessing
-public import CryptoConsistency.Factoring.WordProbe
+public import CryptoConsistency.Factoring.WordReadout

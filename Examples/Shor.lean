@@ -178,3 +178,7 @@ alias Shor.native_preprocessing := Crypto.Complexity.Factoring.WordPreprocessing
 control, preserving the exact conditional amplitudes of the exponent. -/
 alias Shor.native_probe := Crypto.Complexity.Factoring.WordProbe.actsOn_shot
 alias Shor.native_probe_branch := Crypto.Complexity.Factoring.WordProbe.shot_branch
+
+/-- For every tested set of frequencies, the native adaptive reader retains
+at least half of its ideal Fourier weight on any input superposition. -/
+alias Shor.native_readout := Crypto.Complexity.Factoring.WordReadout.success
