@@ -1,4 +1,5 @@
 import LowBit
+import Shor
 import QuantumRabitHole.Complexity
 
 /- Pin the output of Lean's transitive axiom check for every public result demonstrated here. -/
@@ -28,3 +29,19 @@ open Crypto.Complexity
 /-- info: 'Crypto.Complexity.machine_eq_standard' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms machine_eq_standard
+
+/-- info: 'Shor.extract_factor' depends on axioms: [propext, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.extract_factor
+
+/-- info: 'Shor.factor_of_even_period' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.factor_of_even_period
+
+/-- info: 'Shor.trial_cubic' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.trial_cubic
+
+/-- info: 'Shor.bounded_error_cost' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.bounded_error_cost

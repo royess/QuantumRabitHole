@@ -30,7 +30,7 @@ jobs:
         run: |
           mkdir -p .lake
           ln -s ../../.lake/packages .lake/packages
-          lake build LowBit
+          lake build LowBit Shor
       - name: Build the optional equivalence proofs
         run: lake build QuantumRabitHoleComplexity
       - name: Check the downstream class equalities and their axioms

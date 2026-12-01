@@ -33,6 +33,12 @@ theorem lowBit_correct (header payload : Word) :
 
 The singleton list proves both that a branch exists and that every branch returns the specified value. The charged time is `P.length + (ps.map Prog.wt).sum + tally.own`. Here the instruction occupies one position, the parameter occupies one word, and `acopy` charges the weight of the copied address, also one. After the instruction the program counter is past the end. The remaining fuel adds zero steps. [Downstream proof](Examples/LowBit.lean) · [Cost and execution definitions](CryptoDefs/Foundations.lean)
 
+## Shor factoring resource analysis
+
+[Shor.lean](Examples/Shor.lean) proves that a good even period yields a proper divisor and checks the example of base 2 modulo 15. For an input of `n = Crypto.bitLen N` bits, Lean bounds the published SQIR per-trial gate budget by `4448 n³`. Given that circuit budget and independent trials with success probability at least `1/(K n⁴)`, it proves that `2 K n⁴` trials suffice for error at most one third using at most `8896 K n⁷` logical gates.
+
+The circuit-count and sampling guarantees are hypotheses in this Lean analysis. Their implementation proofs use the SQIR gate model and apply to the quantum branch for odd composites with at least two distinct prime factors. An end-to-end result for `Crypto.Prog.run` also requires a verified order-finding circuit, classical preprocessing and postprocessing, and their costs in the native machine. [SQIR implementation and proofs](https://github.com/inQWIRE/SQIR/tree/134fb942265091baa3e3972f78f72da41827351f/examples/shor)
+
 ## Complexity results
 
 ```lean
@@ -62,7 +68,7 @@ With elan available, run these commands from the checkout. Mathlib's binary cach
 
 ```sh
 lake build
-(cd Examples && lake build LowBit)
+(cd Examples && lake build LowBit Shor)
 lake build QuantumRabitHoleComplexity
 (cd Examples && lake build Classes && lake env lean Axioms.lean)
 ```

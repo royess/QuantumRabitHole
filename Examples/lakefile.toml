@@ -10,3 +10,6 @@ name = "LowBit"
 
 [[lean_lib]]
 name = "Classes"
+
+[[lean_lib]]
+name = "Shor"
