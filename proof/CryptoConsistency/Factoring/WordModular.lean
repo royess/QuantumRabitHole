@@ -111,19 +111,23 @@ private theorem den_powBit (d a r : Fin n → Word) (b : Word)
     run_proc [powBit,mask,hb]
     erw [square]; change ITree.map _ (ITree.map _ _) = _; erw [prod]; rfl
 
+public theorem den_setOne (r : Fin n → Word) (room : 1 < 2^n) :
+    ∃ one, ⟦setOne (Θ := Θ)⟧ {} { r } = .done { r := one } ∧ natOfBits one = 1 := by
+  let zero : Fin n → Word := fun _ => 0
+  obtain ⟨one,c,init,sum⟩ := den_increment (Θ := Θ) zero 0
+  have empty : natOfBits zero = 0 := by simp [zero,natOfBits]
+  rw [empty] at sum
+  have oneVal : natOfBits one = 1 := by cases c <;> simp only [Bool.toNat_false,Bool.toNat_true,Nat.mul_zero,Nat.mul_one,Nat.zero_add,Nat.add_zero] at sum <;> omega
+  have setup : ⟦setOne (Θ := Θ)⟧ {} { r } = .done { r := one } := by
+    run_proc [setOne]; erw [init]; rfl
+  exact ⟨one,setup,oneVal⟩
+
 /-- The binary exponent, base and modulus are all runtime inputs. -/
 public theorem den_powMod (d a r : Fin n → Word) (x : Fin m → Word)
     (hd : 1 < natOfBits d) (ha : natOfBits a < natOfBits d) :
     ∃ z, ⟦powMod (Θ := Θ)⟧ { d,a,x } { r } = .done { r := z } ∧
       natOfBits z = natOfBits a^natOfBits x % natOfBits d := by
-  let zero : Fin n → Word := fun _ => 0
-  obtain ⟨one,c,init,sum⟩ := den_increment (Θ := Θ) zero 0
-  have capacity := natOfBits_lt d
-  have empty : natOfBits zero = 0 := by simp [zero,natOfBits]
-  rw [empty] at sum
-  have oneVal : natOfBits one = 1 := by cases c <;> simp_all; omega
-  have setup : ⟦setOne (Θ := Θ)⟧ {} { r } = .done { r := one } := by
-    run_proc [setOne]; erw [init]; rfl
+  obtain ⟨one,setup,oneVal⟩ := den_setOne (Θ := Θ) r (hd.trans (natOfBits_lt d))
   run_proc [powMod,setup]
   apply scan (Θ := Θ) (F := fun i z => ITree.map (fun a => (a.1,()))
     (⟦powBit⟧ { d,a,b := x i.rev } { r := z })) x one

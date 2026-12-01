@@ -11,7 +11,7 @@ import Mathlib.Tactic.Ring
 namespace Crypto.Complexity.Factoring.PeriodRecovery
 
 /-- Enumerate the convergents of a nonnegative rational by Euclidean division. -/
-public def candidates (a b : ℕ) : List ℚ :=
+@[expose] public def candidates (a b : ℕ) : List ℚ :=
   let z : ℚ := (a / b : ℕ)
   if h : 0 < b ∧ a % b ≠ 0 then
     z :: (candidates b (a % b)).map (fun q => z + q⁻¹)
@@ -19,7 +19,7 @@ public def candidates (a b : ℕ) : List ℚ :=
 termination_by b
 decreasing_by exact Nat.mod_lt _ h.1
 
-private theorem length_bound (bits a b : ℕ) (hb : 0 < b) (small : b < 2^bits) :
+public theorem length_bound (bits a b : ℕ) (hb : 0 < b) (small : b < 2^bits) :
     (candidates a b).length ≤ 2 * bits := by
   induction bits generalizing a b with
   | zero => simp at small; omega

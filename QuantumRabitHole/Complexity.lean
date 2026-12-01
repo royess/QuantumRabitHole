@@ -8,3 +8,4 @@ public import CryptoConsistency.Factoring.TranslationFactoring
 public import CryptoConsistency.Factoring.WordGCD
 public import CryptoConsistency.Factoring.WordModular
 public import CryptoConsistency.Factoring.OrderPreparation
+public import CryptoConsistency.Factoring.WordRecovery

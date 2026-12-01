@@ -25,7 +25,7 @@ the addend; starting with carry one then performs binary subtraction. -/
 public theorem poly_addCarry {sig : ℕ → QSig Ω Ξ} {width : ℕ → ℕ} (bound : PolyBd width) :
     Stmt.Poly fun i => addCarry (Θ := sig i) (n := width i) := by poly_stmt
 
-private theorem value_cons {n : ℕ} (x : Fin (n+1) → Word) :
+public theorem value_cons {n : ℕ} (x : Fin (n+1) → Word) :
     natOfBits x = ((x 0).getLsbD 0).toNat + 2*natOfBits (fun i => x i.succ) := by
   unfold natOfBits
   rw [Fin.sum_univ_succ, Finset.mul_sum]
@@ -44,6 +44,17 @@ public theorem value_bit (x : Fin n → Word) (i : Fin n) :
           natOfBits (fun i => x i.succ) := by have := Bool.toNat_le ((x 0).getLsbD 0); omega
       rw [h]
       exact ih (fun i => x i.succ) j
+
+public theorem value_of_bits (x : ℕ) (fits : x < 2^n) :
+    natOfBits (fun i : Fin n => bitW (x.testBit i)) = x := by
+  apply Nat.eq_of_testBit_eq
+  intro j
+  by_cases h : j<n
+  · let i : Fin n := ⟨j,h⟩
+    rw [show j=i.val from rfl,value_bit]
+    cases x.testBit i <;> decide
+  · have hi : 2^n ≤ 2^j := Nat.pow_le_pow_right (by decide) (by omega)
+    rw [Nat.testBit_lt_two_pow ((natOfBits_lt _).trans_le hi),Nat.testBit_lt_two_pow (fits.trans_le hi)]
 
 private def prefixValue {n : ℕ} (y : Fin n → Word) (inv : Bool) (k : ℕ) :=
   ∑ i ∈ Finset.range k, if h : i < n then 2^i * ((y ⟨i,h⟩).getLsbD 0 ^^ inv).toNat else 0

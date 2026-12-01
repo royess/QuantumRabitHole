@@ -123,3 +123,11 @@ open Crypto.Complexity
 /-- info: 'Crypto.Complexity.Factoring.PowerProgram.exists_encoded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Crypto.Complexity.Factoring.PowerProgram.exists_encoded
+
+/-- info: 'Shor.native_recovery' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.native_recovery
+
+/-- info: 'Crypto.Complexity.Factoring.WordRecovery.poly_recoverPhase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordRecovery.poly_recoverPhase

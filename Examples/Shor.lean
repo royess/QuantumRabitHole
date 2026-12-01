@@ -165,3 +165,7 @@ end Shor
 /-- Uniform polynomial-cost preparation of the measured modular-power state,
 including native construction and uncomputation of the arithmetic circuit. -/
 alias Shor.native_modular_preparation := Crypto.Complexity.Factoring.OrderPreparation.exists_preparation
+
+/-- The RAM decoder returns the same first proper factor as the mathematical
+continued-fraction decoder for every phase sample and every base below the modulus. -/
+alias Shor.native_recovery := Crypto.Complexity.Factoring.WordRecovery.den_recoverPhase

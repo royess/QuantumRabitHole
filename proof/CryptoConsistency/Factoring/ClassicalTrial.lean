@@ -38,7 +38,7 @@ decreasing_by all_goals omega
 public instance (N d : ℕ) : Decidable (divisor N d) := inferInstanceAs (Decidable (_ ∧ _ ∧ _))
 
 /-- Test all candidate half-period powers and return the first proper factor. -/
-public def recover (N a c Q : ℕ) : Option ℕ :=
+@[expose] public def recover (N a c Q : ℕ) : Option ℕ :=
   ((candidates c Q).map (fun q => N.gcd (power a (q.den/2) N - 1))).find?
     (fun d => decide (divisor N d))
 
