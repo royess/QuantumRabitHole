@@ -19,3 +19,32 @@ globs = ["QuantumRabitHole"]
 name = "CryptoDefs"
 globs = ["CryptoDefs.+"]
 leanOptions = { warningAsError = true, maxHeartbeats = 50000 }
+
+[[lean_lib]]
+name = "QuantumRabitHoleComplexity"
+roots = ["QuantumRabitHole.Complexity"]
+globs = ["QuantumRabitHole.Complexity"]
+
+[[lean_lib]]
+name = "ConsistencyDefs"
+globs = ["ConsistencyDefs.+"]
+leanOptions = { warningAsError = true, maxHeartbeats = 50000 }
+
+[[lean_lib]]
+name = "CryptoMeta"
+srcDir = "proof"
+globs = ["CryptoMeta.+"]
+precompileModules = true
+leanOptions = { warningAsError = true, maxHeartbeats = 50000 }
+
+[[lean_lib]]
+name = "Crypto"
+srcDir = "proof"
+globs = ["Crypto.+"]
+leanOptions = { warningAsError = true, maxHeartbeats = 50000 }
+
+[[lean_lib]]
+name = "CryptoConsistency"
+srcDir = "proof"
+globs = ["CryptoConsistency.+"]
+leanOptions = { warningAsError = true, maxHeartbeats = 50000 }
