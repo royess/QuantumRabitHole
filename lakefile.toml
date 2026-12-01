@@ -33,7 +33,7 @@ leanOptions = { warningAsError = true, maxHeartbeats = 50000 }
 [[lean_lib]]
 name = "CryptoMeta"
 srcDir = "proof"
-globs = ["CryptoMeta.+"]
+globs = ["CryptoMeta.*"]
 precompileModules = true
 leanOptions = { warningAsError = true, maxHeartbeats = 50000 }
 
