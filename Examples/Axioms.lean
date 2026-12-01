@@ -161,3 +161,7 @@ open Crypto.Complexity
 /-- info: 'Crypto.Complexity.Factoring.WordReadout.poly_readout' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Crypto.Complexity.Factoring.WordReadout.poly_readout
+
+/-- info: 'Shor.native_phase_sampling' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.native_phase_sampling

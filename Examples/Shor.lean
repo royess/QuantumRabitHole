@@ -182,3 +182,7 @@ alias Shor.native_probe_branch := Crypto.Complexity.Factoring.WordProbe.shot_bra
 /-- For every tested set of frequencies, the native adaptive reader retains
 at least half of its ideal Fourier weight on any input superposition. -/
 alias Shor.native_readout := Crypto.Complexity.Factoring.WordReadout.success
+
+/-- A uniformly constructible native sampler prepares a modular-power fiber
+and reads its exponent from the same bank of qubits. -/
+alias Shor.native_phase_sampling := Crypto.Complexity.Factoring.WordPhase.exists_phase

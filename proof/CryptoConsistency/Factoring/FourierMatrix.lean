@@ -19,7 +19,7 @@ private theorem kernel_char (Q c j : ℕ) [NeZero Q] :
 
 /-- The normalized input amplitude at a fixed work-register value y after
 modular exponentiation of a uniform exponent. -/
-public noncomputable def input (Q N a y : ℕ) (j : ZMod Q) : ℂ :=
+@[expose] public noncomputable def input (Q N a y : ℕ) (j : ZMod Q) : ℂ :=
   if a^j.val % N = y then (Real.sqrt Q : ℂ)⁻¹ else 0
 
 /-- A Fourier measurement applies the normalized transform to the exponent
