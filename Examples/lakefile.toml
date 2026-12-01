@@ -1,0 +1,12 @@
+name = "WordRAMExamples"
+defaultTargets = ["LowBit"]
+
+[[require]]
+name = "QuantumRabitHole"
+path = ".."
+
+[[lean_lib]]
+name = "LowBit"
+
+[[lean_lib]]
+name = "Classes"

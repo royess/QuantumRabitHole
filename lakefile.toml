@@ -1,0 +1,21 @@
+name = "QuantumRabitHole"
+version = "0.1.0"
+defaultTargets = ["QuantumRabitHole"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
+
+[[lean_lib]]
+name = "QuantumRabitHole"
+globs = ["QuantumRabitHole"]
+
+[[lean_lib]]
+name = "CryptoDefs"
+globs = ["CryptoDefs.+"]
+leanOptions = { warningAsError = true, maxHeartbeats = 50000 }
