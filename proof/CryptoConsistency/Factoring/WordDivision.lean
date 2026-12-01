@@ -9,15 +9,13 @@ open Crypto.Lang WordArithmetic
 
 variable {Ω Ξ : Type} {Θ : QSig Ω Ξ} {n : ℕ}
 
-/-- Append a dividend bit to the remainder. One subtraction suffices since
-the incoming remainder is less than the divisor. The high carry participates
-in the comparison even when the doubled value overflows the register. -/
-@[expose] public proc digit {n : ℕ} (size n) (in divisor : vec n) (in b : word)
+/-- Add two registers and a bit, then conditionally subtract the modulus.
+The caller supplies a sum below twice the modulus. -/
+@[expose] public proc addReduce {n : ℕ} (size n) (in divisor y : vec n) (in b : word)
     (var r : vec n) (var q : word) :=
   var tmp : vec n
-  copy r tmp
   q := b &&& 1
-  addCarry tmp 0 r q
+  addCarry y 0 r q
   let high := q
   copy r tmp
   q := 1
@@ -25,32 +23,32 @@ in the comparison even when the doubled value overflows the register. -/
   if high ≠ 0 then q := 1
   if q = 0 then copy tmp r
 
-public theorem poly_digit {sig : ℕ → QSig Ω Ξ} {width : ℕ → ℕ} (bound : PolyBd width) :
-    Stmt.Poly fun i => digit (Θ := sig i) (n := width i) := by
+public theorem poly_addReduce {sig : ℕ → QSig Ω Ξ} {width : ℕ → ℕ} (bound : PolyBd width) :
+    Stmt.Poly fun i => addReduce (Θ := sig i) (n := width i) := by
   have := poly_addCarry (sig := sig) bound
   poly_stmt
 
-public theorem den_digit (r d : Fin n → Word) (b : Bool) (q : Word)
-    (small : natOfBits r < natOfBits d) :
-    let v := 2*natOfBits r + b.toNat
-    ∃ z, ⟦digit (Θ := Θ)⟧ { divisor := d, b := bitW b } { r, q } =
+public theorem den_addReduce (r y d : Fin n → Word) (b : Bool) (q : Word)
+    (small : natOfBits r + natOfBits y + b.toNat < 2*natOfBits d) :
+    let v := natOfBits r + natOfBits y + b.toNat
+    ∃ z, ⟦addReduce (Θ := Θ)⟧ { divisor := d, y, b := bitW b } { r, q } =
       .done { r := z, q := bitW (decide (natOfBits d ≤ v)) } ∧
       natOfBits z = v % natOfBits d := by
   let R := natOfBits r
   let D := natOfBits d
   let B := 2^n
-  let v := 2*R + b.toNat
-  obtain ⟨u,high,double,_,eq⟩ := den_addCarry (Θ := Θ) r r false b
+  let v := R + natOfBits y + b.toNat
+  obtain ⟨u,high,double,_,eq⟩ := den_addCarry (Θ := Θ) r y false b
   have add : natOfBits u + B*high.toNat = v := by
-    simpa [B,v,R,natOfBits,two_mul] using eq
+    simpa [B,v,R,natOfBits] using eq
   obtain ⟨s,sub,_,diff⟩ := den_subtract (Θ := Θ) u d
   let U := natOfBits u
   have lim : D < B := natOfBits_lt _
   have lim' : U < B := natOfBits_lt _
-  have vlim : v < D+D := by dsimp [v,D,R]; have := Bool.toNat_le b; omega
+  have vlim : v < D+D := by simpa [v,D,R,two_mul] using small
   have mask : bitW b &&& 1 = bitW b := by cases b <;> decide
   simp only [bitW_false, bitW_true] at double sub
-  run_proc [digit, mask, double, sub]
+  run_proc [addReduce, mask, double, sub]
   change natOfBits s = (U+B-D)%B at diff
   change U+B*high.toNat = v at add
   change ∃ z, _ = ITree.done (z, bitW (decide (D ≤ v)), ()) ∧ natOfBits z = v%D
@@ -77,6 +75,28 @@ public theorem den_digit (r d : Fin n → Word) (b : Bool) (q : Word)
     · rw [reduce hv, diff, Nat.mod_eq_of_lt (by omega : U+B-D<B)]
       omega
 
+/-- Append one dividend bit to a remainder and report the quotient bit. -/
+@[expose] public proc digit {n : ℕ} (size n) (in divisor : vec n) (in b : word)
+    (var r : vec n) (var q : word) :=
+  var tmp : vec n
+  copy r tmp
+  addReduce divisor tmp b r q
+
+public theorem poly_digit {sig : ℕ → QSig Ω Ξ} {width : ℕ → ℕ} (bound : PolyBd width) :
+    Stmt.Poly fun i => digit (Θ := sig i) (n := width i) := by
+  have := poly_addReduce (sig := sig) bound
+  poly_stmt
+
+public theorem den_digit (r d : Fin n → Word) (b : Bool) (q : Word)
+    (small : natOfBits r < natOfBits d) :
+    let v := 2*natOfBits r + b.toNat
+    ∃ z, ⟦digit (Θ := Θ)⟧ { divisor := d, b := bitW b } { r, q } =
+      .done { r := z, q := bitW (decide (natOfBits d ≤ v)) } ∧
+      natOfBits z = v % natOfBits d := by
+  obtain ⟨z,hd,hr⟩ := den_addReduce (Θ := Θ) r r d b q (by have := Bool.toNat_le b; omega)
+  refine ⟨z,?_,by simpa [two_mul] using hr⟩
+  run_proc [digit,hd,two_mul]
+
 /-- Scan the dividend from most significant bit to least significant bit,
 writing each quotient bit at the corresponding dividend position. -/
 @[expose] public proc divide {n m : ℕ} (size n m) (in divisor : vec n) (in x : vec m)
@@ -91,7 +111,7 @@ public theorem poly_divide {sig : ℕ → QSig Ω Ξ} {nw mw : ℕ → ℕ} (hn 
   have := poly_digit (sig := sig) hn
   poly_stmt
 
-private theorem split_digit (X k : ℕ) :
+public theorem split_digit (X k : ℕ) :
     X / 2^k = 2*(X / 2^(k+1)) + (X.testBit k).toNat := by
   rw [pow_succ, ← Nat.div_div_eq_div_mul, Nat.testBit_eq_decide_div_mod_eq]
   by_cases h : X / 2^k % 2 = 1 <;> simp [h] <;> omega

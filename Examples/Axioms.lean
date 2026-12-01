@@ -95,3 +95,19 @@ open Crypto.Complexity
 /-- info: 'Crypto.Complexity.Factoring.WordGCD.poly_gcd' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Crypto.Complexity.Factoring.WordGCD.poly_gcd
+
+/-- info: 'Crypto.Complexity.Factoring.WordModular.den_mulMod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordModular.den_mulMod
+
+/-- info: 'Crypto.Complexity.Factoring.WordModular.poly_mulMod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordModular.poly_mulMod
+
+/-- info: 'Crypto.Complexity.Factoring.WordModular.den_powMod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordModular.den_powMod
+
+/-- info: 'Crypto.Complexity.Factoring.WordModular.poly_powMod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordModular.poly_powMod
