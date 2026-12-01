@@ -4,4 +4,4 @@ public import QuantumRabitHole
 public import CryptoConsistency.Theorems.Classes
 public import CryptoConsistency.CircuitToMachine.WordSampler
 public import CryptoConsistency.Factoring.ArithmeticCircuit
-public import CryptoConsistency.Factoring.IdealFactoring
+public import CryptoConsistency.Factoring.TranslationFactoring

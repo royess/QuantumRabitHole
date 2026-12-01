@@ -121,34 +121,43 @@ theorem ideal_factor_probability {N a Q k : ℕ} (hN : 1 < N) (cop : a.Coprime N
         ModularSpectrum.marginal Q c N a :=
   ModularSpectrum.factor_probability hN cop evenOrder minus wide
 
+private theorem amplify_trial {b K : ℕ} (hb : 0 < b) (hK : 0 < K) {p : ℝ} (hi : p ≤ 1)
+    (trial : (2/Real.pi)^2 / (K*(b:ℝ)^2) ≤ p) : (1-p)^(8*K*b^2) ≤ 1/3 := by
+  let D := 4*K*b^2
+  have dp : 0 < (D:ℝ) := by dsimp [D]; positivity
+  have angle : (1:ℝ)/2 ≤ 2/Real.pi := by
+    rw [le_div_iff₀ Real.pi_pos]
+    linarith [Real.pi_le_four]
+  have sq := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1/2) angle 2
+  have lower : 1/(D:ℝ) ≤ p := by
+    apply le_trans _ trial
+    change 1/((4*K*b^2:ℕ):ℝ) ≤ (2/Real.pi)^2/(K*(b:ℝ)^2)
+    push_cast
+    rw [div_le_div_iff₀ (by positivity) (by positivity)]
+    nlinarith only [mul_le_mul_of_nonneg_right sq (show 0 ≤ (K:ℝ)*b^2 by positivity)]
+  have hh := geometric (1/(D:ℝ)) (by
+    apply (div_le_one dp).mpr
+    exact_mod_cast Nat.succ_le_of_lt (by dsimp [D]; positivity : 0 < D)) (2*D)
+  have coeff : 1 + ((2*D : ℕ):ℝ)*(1/(D:ℝ)) = 3 := by push_cast; field_simp; ring
+  rw [coeff] at hh
+  have powle := pow_le_pow_left₀ (sub_nonneg.mpr hi)
+    (sub_le_sub_left lower 1) (2*D)
+  rw [show 8*K*b^2 = 2*D by dsimp [D]; ring]
+  linarith
+
 /-- For every composite input, at most 32 b² independent ideal Fourier
 trials suffice, where b is the input bit length. Each trial includes verified
 preprocessing and a uniformly sampled base, and every returned divisor is checked. -/
 theorem ideal_bounded_error {N : ℕ} (hN : 1 < N) (composite : ¬ N.Prime) :
     (1 - IdealFactoring.trial N)^(32*(N.log2+1)^2) ≤ 1/3 := by
-  let b := N.log2+1
-  let D := 16*b^2
-  have bp : 0 < (b:ℝ) := by dsimp [b]; positivity
-  have dp : 0 < (D:ℝ) := by dsimp [D]; positivity
-  have trial := IdealFactoring.trial_lower hN composite
-  have angle : (1:ℝ)/2 ≤ 2/Real.pi := by
-    rw [le_div_iff₀ Real.pi_pos]
-    linarith [Real.pi_le_four]
-  have sq := pow_le_pow_left₀ (by norm_num : (0:ℝ) ≤ 1/2) angle 2
-  have lower : 1/(D:ℝ) ≤ IdealFactoring.trial N := by
-    apply le_trans _ trial
-    change 1/((16*b^2:ℕ):ℝ) ≤ (2/Real.pi)^2/(4*((b:ℝ)^2))
-    push_cast
-    rw [div_le_div_iff₀ (by positivity) (by positivity)]
-    nlinarith only [mul_le_mul_of_nonneg_right sq (sq_nonneg (b:ℝ))]
-  have hh := geometric (1/(D:ℝ)) (by
-    apply (div_le_one dp).mpr
-    exact_mod_cast Nat.succ_le_of_lt (by dsimp [D,b]; positivity : 0 < D)) (2*D)
-  have coeff : 1 + ((2*D : ℕ):ℝ)*(1/(D:ℝ)) = 3 := by push_cast; field_simp; ring
-  rw [coeff] at hh
-  have powle := pow_le_pow_left₀ (sub_nonneg.mpr (IdealFactoring.trial_le_one (by omega : 0 < N)))
-    (sub_le_sub_left lower 1) (2*D)
-  rw [show 32*(N.log2+1)^2 = 2*D by dsimp [D,b]; ring]
-  linarith
+  apply amplify_trial (K := 4) (Nat.succ_pos _) (by decide) (IdealFactoring.trial_le_one (by omega))
+  exact IdealFactoring.trial_lower hN composite
+
+/-- Replacing ideal Fourier measurement by adaptive translation probes costs
+a factor of two in the number of independent trials. -/
+theorem translation_bounded_error {N : ℕ} (hN : 1 < N) (composite : ¬ N.Prime) :
+    (1 - TranslationFactoring.trial N)^(64*(N.log2+1)^2) ≤ 1/3 := by
+  apply amplify_trial (K := 8) (Nat.succ_pos _) (by decide) (TranslationFactoring.trial_le_one (by omega))
+  exact TranslationFactoring.trial_lower hN composite
 
 end Shor

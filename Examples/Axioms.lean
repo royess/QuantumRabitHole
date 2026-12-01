@@ -65,3 +65,17 @@ open Crypto.Complexity
 /-- info: 'Crypto.Complexity.Factoring.FourierMatrix.born_marginal' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Factoring.FourierMatrix.born_marginal
+
+/-- info: 'Shor.translation_bounded_error' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.translation_bounded_error
+
+/-- info: 'Crypto.Complexity.Factoring.ProbeCircuit.apply' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.ProbeCircuit.apply
+
+/-- info: 'Crypto.Complexity.Factoring.TranslationFactoring.readout_gates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.TranslationFactoring.readout_gates

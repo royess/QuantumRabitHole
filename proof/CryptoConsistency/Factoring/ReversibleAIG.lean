@@ -1,7 +1,7 @@
 module
 
 public import Std.Sat.AIG.Basic
-public import CryptoConsistency.MachineToCircuit.Controlled.Blocks
+public import CryptoConsistency.Factoring.ReversibleGates
 
 /-! # Reversible evaluation of shared Boolean arithmetic circuits
 
@@ -275,29 +275,14 @@ public theorem cleanGates_correct (rs : List (AIG.Ref aig)) (V : ℕ → Bool) (
   rw [ite_eq_right (by omega), show copied (dst + j) = _ from bits j]
   exact congrArg (· ^^ rs[j].invert) (eval _ rs[j].hgate)
 
-private def placeFlip {N : ℕ} (f : Flip ℕ) (fit : Gates.Fits base N f.raw) : Placed N :=
-  let g := f.raw
-  let lt (j : Fin g.1.numQubits) := j.isLt.trans_eq fit.1.symm
-  ⟨g.1, fun j => ⟨g.2[j.1]'(lt j), fit.2.2.1 _ (List.getElem_mem _)⟩,
-    fun _ _ e => Fin.ext (fit.2.1.getElem_inj_iff.1 (congrArg Fin.val e))⟩
-
-private theorem raw_placeFlip {N : ℕ} (f : Flip ℕ) (fit : Gates.Fits base N f.raw) :
-    (placeFlip f fit).raw = f.raw := by
-  refine Prod.ext ?_ ?_
-  · rfl
-  apply List.ext_getElem
-  · simp [Placed.raw, placeFlip, fit.1]
-  · simp [Placed.raw, placeFlip]
-
 /-- An executable circuit constructor over the word RAM's actual gate set. -/
 public def circuit (rs : List (AIG.Ref aig)) : QCirc :=
-  ⟨slot base aig.decls.size + rs.length,
-    (cleanGates atom aig rs).attach.map fun f => placeFlip f.val (fits_cleanGates atom aig rs _ f.property)⟩
+  ReversibleGates.circuit _ (cleanGates atom aig rs) (fits_cleanGates atom aig rs)
 
 public theorem circuit_size (rs : List (AIG.Ref aig)) :
     (circuit atom aig rs).size ≤ base + 13 * aig.decls.size + 3 * rs.length := by
   have bound := length_cleanGates atom aig rs
-  simp [circuit, QCirc.size, slot]
+  simp [circuit, ReversibleGates.size, slot]
   omega
 
 /-- Exact action on a basis ket. Every input and scratch qubit retains its
@@ -313,13 +298,8 @@ public theorem circuit_basis (rs : List (AIG.Ref aig)) (V : ℕ → Bool) (zero 
   let W := fs.foldl Flip.run V
   obtain ⟨frame, outputs⟩ := cleanGates_correct atom aig rs V zero
   refine ⟨W, frame, outputs, ?_⟩
-  have raw : C.gates.map Placed.raw = fs.map Flip.raw := by
-    simp [C, circuit, fs, List.map_map, Function.comp_def, raw_placeFlip]
-  have start : ZeroFrom C.width V := zero.mono (by dsimp [C, circuit, slot]; omega)
-  rw [← Gates.run_raw, raw]
-  exact (congrArg (Gates.run (fs.map Flip.raw)) (Controlled.held_single (Nq := 0) start)).trans
-    ((Controlled.run_flips (fits_cleanGates atom aig rs)).trans
-      (Controlled.held_single (Nq := 0) frame.above).symm)
+  have start : ZeroFrom C.width V := zero.mono (by change base ≤ slot base aig.decls.size + rs.length; unfold slot; omega)
+  exact ReversibleGates.basis C.width fs (fits_cleanGates atom aig rs) V start frame.above
 
 end ReversibleAIG
 end Crypto.Complexity.Factoring

@@ -27,6 +27,11 @@ register and leaves the modular-power label untouched. -/
 public noncomputable def output (Q c N a y : ℕ) [NeZero Q] : ℂ :=
   (Real.sqrt Q : ℂ)⁻¹ * ZMod.dft (input Q N a y) (c : ZMod Q)
 
+public theorem output_weight {Q : ℕ} [NeZero Q] (c N a y : ℕ) :
+    ‖output Q c N a y‖^2 = ‖ZMod.dft (input Q N a y) (c : ZMod Q)‖^2 / Q := by
+  rw [output, norm_mul, mul_pow, norm_inv, norm_real, Real.norm_eq_abs,
+    abs_of_nonneg (Real.sqrt_nonneg _), inv_pow, Real.sq_sqrt (Nat.cast_nonneg _), div_eq_inv_mul]
+
 public theorem output_eq {Q : ℕ} [NeZero Q] (c N a y : ℕ) :
     output Q c N a y = amplitude Q c N a y / Q := by
   cases Q with
@@ -61,7 +66,7 @@ public theorem born_marginal {Q : ℕ} [NeZero Q] (c N a : ℕ) :
   rw [← sum_div]
   rfl
 
-private theorem parseval {Q : ℕ} [NeZero Q] (f : ZMod Q → ℂ) :
+public theorem parseval {Q : ℕ} [NeZero Q] (f : ZMod Q → ℂ) :
     ∑ c, ‖ZMod.dft f c‖^2 = Q * ∑ j, ‖f j‖^2 := by
   let F := ZMod.dft f
   have char (x : ZMod Q) : (starRingEnd ℂ) (ZMod.stdAddChar (-x)) = ZMod.stdAddChar x := by

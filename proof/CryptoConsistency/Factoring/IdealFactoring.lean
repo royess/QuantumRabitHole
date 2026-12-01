@@ -9,7 +9,7 @@ namespace Crypto.Complexity.Factoring.IdealFactoring
 open Finset BaseSelection ClassicalTrial ModularSpectrum FourierMatrix
 
 /-- Fourier mass returned as a proper factor after choosing the base a. -/
-public noncomputable def perBase (N Q a : ℕ) : ℝ :=
+@[expose] public noncomputable def perBase (N Q a : ℕ) : ℝ :=
   ∑ c ∈ (range Q).filter (fun c => (recover N a c Q).isSome), marginal Q c N a
 
 private theorem nonneg (N Q a : ℕ) : 0 ≤ perBase N Q a := by
@@ -18,7 +18,7 @@ private theorem nonneg (N Q a : ℕ) : 0 ≤ perBase N Q a := by
 
 /-- Sample log₂ N + 1 fair bits for the base and discard values outside
 [0,N). A successful deterministic precheck returns immediately. -/
-public noncomputable def trial (N : ℕ) : ℝ :=
+@[expose] public noncomputable def trial (N : ℕ) : ℝ :=
   let b := N.log2+1
   if (Preprocessing.preprocess N).isSome then 1 else
     (∑ a ∈ range N, perBase N (2^(2*b)) a) / (2^b : ℕ)
