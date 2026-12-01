@@ -169,3 +169,7 @@ alias Shor.native_modular_preparation := Crypto.Complexity.Factoring.OrderPrepar
 /-- The RAM decoder returns the same first proper factor as the mathematical
 continued-fraction decoder for every phase sample and every base below the modulus. -/
 alias Shor.native_recovery := Crypto.Complexity.Factoring.WordRecovery.den_recoverPhase
+
+/-- The native precheck returns only proper factors and covers every
+successful precheck assumed by the factoring probability calculation. -/
+alias Shor.native_preprocessing := Crypto.Complexity.Factoring.WordPreprocessing.den_preprocess

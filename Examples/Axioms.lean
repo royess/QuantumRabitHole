@@ -131,3 +131,13 @@ open Crypto.Complexity
 /-- info: 'Crypto.Complexity.Factoring.WordRecovery.poly_recoverPhase' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Crypto.Complexity.Factoring.WordRecovery.poly_recoverPhase
+
+/-- info: 'Shor.native_preprocessing' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.native_preprocessing
+
+/-- info: 'Crypto.Complexity.Factoring.WordPreprocessing.poly_preprocess' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordPreprocessing.poly_preprocess

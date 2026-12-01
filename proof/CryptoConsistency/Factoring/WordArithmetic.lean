@@ -75,7 +75,7 @@ private theorem sumWord_spec (x y : Word) (comp c : Bool) :
   rw [mask x, mask y]
   cases x.getLsbD 0 <;> cases y.getLsbD 0 <;> cases comp <;> cases c <;> decide
 
-private theorem digit_update (v : Fin n → Word) (i : Fin n) (b : Bool) :
+public theorem digit_update (v : Fin n → Word) (i : Fin n) (b : Bool) :
     natOfBits (Function.update v i (bitW b)) + 2^i.val * ((v i).getLsbD 0).toNat =
       natOfBits v + 2^i.val*b.toNat := by
   have split (y : Fin n → Word) := Finset.add_sum_erase _ (fun j => 2^j.val*((y j).getLsbD 0).toNat)

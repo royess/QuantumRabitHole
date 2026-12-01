@@ -2,6 +2,7 @@ module
 
 public import CryptoConsistency.Factoring.ClassicalTrial
 public import Mathlib.Data.Nat.Factorization.PrimePow
+public import Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas
 
 /-! # Deterministic preprocessing of even inputs and perfect powers -/
 
@@ -16,9 +17,9 @@ private def search (N e : ℕ) : ℕ → ℕ → ℕ → ℕ
     let mid := (lo+hi+1)/2
     if mid^e ≤ N then search N e t mid hi else search N e t lo (mid-1)
 
-private theorem search_exact {x N e : ℕ} (target : x^e = N) (he : 0 < e)
-    (t lo hi : ℕ) (hl : lo ≤ x) (hh : x ≤ hi) (width : hi-lo < 2^t) :
-    search N e t lo hi = x := by
+private theorem search_floor {N e : ℕ} (he : 0 < e)
+    (t lo hi : ℕ) (hl : lo ≤ Nat.nthRoot e N) (hh : Nat.nthRoot e N ≤ hi) (width : hi-lo < 2^t) :
+    search N e t lo hi = Nat.nthRoot e N := by
   induction t generalizing lo hi with
   | zero => simp only [pow_zero] at width; simp only [search]; omega
   | succ t ih =>
@@ -26,10 +27,10 @@ private theorem search_exact {x N e : ℕ} (target : x^e = N) (he : 0 < e)
     simp only [search]
     split
     · rename_i cmp
-      rw [← target] at cmp
-      exact ih _ _ ((Nat.pow_le_pow_iff_left he.ne').mp cmp) hh (by omega)
+      rw [← Nat.le_nthRoot_iff he.ne'] at cmp
+      exact ih _ _ cmp hh (by omega)
     · rename_i cmp
-      rw [← target, Nat.pow_le_pow_iff_left he.ne'] at cmp
+      rw [← Nat.le_nthRoot_iff he.ne'] at cmp
       exact ih _ _ hl (by omega) (by omega)
 
 /-- Tests at most log₂ N exponents. Each root search consumes at most
@@ -46,6 +47,24 @@ public theorem sound {N d : ℕ} (h : preprocess N = some d) : divisor N d := by
     exact ⟨by decide, by tauto, by tauto⟩
   · simpa using List.find?_some h
 
+/-- Any successful precheck is either the even shortcut or a proper
+integer root at exponent between two and the binary logarithm. -/
+public theorem witness {N d : ℕ} (h : preprocess N = some d) :
+    (d=2 ∧ divisor N 2) ∨ ∃ e, 2≤e ∧ e≤N.log2 ∧ d=Nat.nthRoot e N ∧ divisor N d := by
+  have valid := sound h
+  unfold preprocess at h
+  split at h
+  · obtain rfl := Option.some.inj h
+    exact Or.inl ⟨rfl,valid⟩
+  · obtain ⟨e,mem,rfl⟩ := List.mem_map.mp (List.mem_of_find?_eq_some h)
+    obtain ⟨j,hj,rfl⟩ := List.mem_map.mp mem
+    have lt := List.mem_range.mp hj
+    have pos : 0<j+2 := by omega
+    have small : Nat.nthRoot (j+2) N ≤ N :=
+      (Nat.le_self_pow pos.ne' _).trans (Nat.pow_nthRoot_le (.inl pos.ne'))
+    exact Or.inr ⟨j+2,by omega,by omega,search_floor pos _ _ _ (Nat.zero_le _) small
+      (by simpa using Nat.lt_log2_self (n := N)),valid⟩
+
 private theorem perfect_power {x e N : ℕ} (hx : 2 ≤ x) (he : 2 ≤ e) (eq : x^e = N) :
     ∃ d, preprocess N = some d := by
   have large : x < N := by
@@ -55,8 +74,10 @@ private theorem perfect_power {x e N : ℕ} (hx : 2 ≤ x) (he : 2 ≤ e) (eq : 
       _ = N := eq
   have hd : divisor N x := ⟨by omega, large, eq ▸ dvd_pow_self x (by omega)⟩
   have heN : e ≤ N.log2 := (Nat.le_log2 (by omega)).mpr (eq ▸ Nat.pow_le_pow_left hx e)
-  have found := search_exact eq (by omega : 0 < e) (N.log2+1) 0 N (Nat.zero_le _) large.le
+  have rt : Nat.nthRoot e N = x := eq ▸ Nat.nthRoot_pow (by omega) x
+  have found := search_floor (by omega : 0 < e) (N.log2+1) 0 N (Nat.zero_le _) (rt ▸ large.le)
     (by simpa using Nat.lt_log2_self (n := N))
+  rw [rt] at found
   cases h : preprocess N with
   | some d => exact ⟨_, rfl⟩
   | none =>
