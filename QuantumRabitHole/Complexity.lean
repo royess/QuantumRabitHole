@@ -7,3 +7,4 @@ public import CryptoConsistency.Factoring.ArithmeticCircuit
 public import CryptoConsistency.Factoring.TranslationFactoring
 public import CryptoConsistency.Factoring.WordGCD
 public import CryptoConsistency.Factoring.WordModular
+public import CryptoConsistency.Factoring.OrderPreparation

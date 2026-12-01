@@ -111,3 +111,15 @@ open Crypto.Complexity
 /-- info: 'Crypto.Complexity.Factoring.WordModular.poly_powMod' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs in
 #print axioms Crypto.Complexity.Factoring.WordModular.poly_powMod
+
+/-- info: 'Shor.native_modular_preparation' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.native_modular_preparation
+
+/-- info: 'Crypto.Complexity.Factoring.PowerProgram.timed' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.PowerProgram.timed
+
+/-- info: 'Crypto.Complexity.Factoring.PowerProgram.exists_encoded' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.PowerProgram.exists_encoded

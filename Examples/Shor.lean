@@ -161,3 +161,7 @@ theorem translation_bounded_error {N : ℕ} (hN : 1 < N) (composite : ¬ N.Prime
   exact TranslationFactoring.trial_lower hN composite
 
 end Shor
+
+/-- Uniform polynomial-cost preparation of the measured modular-power state,
+including native construction and uncomputation of the arithmetic circuit. -/
+alias Shor.native_modular_preparation := Crypto.Complexity.Factoring.OrderPreparation.exists_preparation
