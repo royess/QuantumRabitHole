@@ -173,3 +173,8 @@ alias Shor.native_recovery := Crypto.Complexity.Factoring.WordRecovery.den_recov
 /-- The native precheck returns only proper factors and covers every
 successful precheck assumed by the factoring probability calculation. -/
 alias Shor.native_preprocessing := Crypto.Complexity.Factoring.WordPreprocessing.den_preprocess
+
+/-- Each native Fourier probe produces a measured bit and restores its
+control, preserving the exact conditional amplitudes of the exponent. -/
+alias Shor.native_probe := Crypto.Complexity.Factoring.WordProbe.actsOn_shot
+alias Shor.native_probe_branch := Crypto.Complexity.Factoring.WordProbe.shot_branch

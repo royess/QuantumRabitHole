@@ -141,3 +141,15 @@ open Crypto.Complexity
  Quot.sound] -/
 #guard_msgs in
 #print axioms Crypto.Complexity.Factoring.WordPreprocessing.poly_preprocess
+
+/-- info: 'Shor.native_probe' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.native_probe
+
+/-- info: 'Shor.native_probe_branch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Shor.native_probe_branch
+
+/-- info: 'Crypto.Complexity.Factoring.WordProbe.poly_shot' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs in
+#print axioms Crypto.Complexity.Factoring.WordProbe.poly_shot
